@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF6E8">
+  <title>Lesson 1 · Calendar</title>
+  <link rel="stylesheet" href="../assets/engine.css">
+  <link rel="stylesheet" href="topic.css">
+  <style>
+    /* ---------- кроки уроку ---------- */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 18px; }
+    .step {
+      padding: 8px 4px; border-radius: 16px; text-align: center;
+      background: #fff; box-shadow: var(--lx-shadow);
+      font-size: 13px; font-weight: 900; color: var(--lx-muted); line-height: 1.2;
+    }
+    .step b { display: block; font-size: 18px; }
+    .step.is-now { background: var(--lx-primary); color: #fff; }
+    .step.is-done { background: var(--lx-good-soft); color: var(--lx-good); }
+
+    .between { text-align: center; }
+    .between .big { font-size: 56px; line-height: 1; margin-bottom: 8px; }
+    .between h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
+    .between p { margin: 0 0 18px; color: var(--lx-muted); font-weight: 800; }
+
+    .tip { text-align: center; min-height: 1.5em; margin: 12px 0 0; font-weight: 800; color: var(--lx-muted); }
+
+    /* ---------- 1. Words ---------- */
+    .season-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 10px 12px; border-radius: 18px; background: var(--s-soft); }
+    .season-head .hh-word { min-height: 0; padding: 8px 38px 8px 16px; flex-direction: row; font-size: 22px; background: #fff; }
+    .season-head .hh-word.is-heard::after { top: 50%; margin-top: -11px; }
+    .season-head small { color: var(--s-dark); font-weight: 800; }
+    .quiz { text-align: center; }
+    .quiz h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+    .quiz .lx-audio { margin: 6px auto 18px; }
+    .quiz .lx-tiles { grid-template-columns: repeat(2, 1fr); }
+    .quiz .lx-tile { min-height: 84px; font-size: 21px; }
+
+    /* ---------- 2. Months in order ---------- */
+    .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px; border-radius: 24px; background: #fff; box-shadow: var(--lx-shadow); }
+    .board-title { grid-column: 1 / -1; text-align: center; margin: 0 0 4px; font-size: 20px; font-weight: 900; letter-spacing: .04em; }
+    .slot { position: relative; min-height: 64px; border-radius: 16px; border: 3px dashed var(--lx-line); background: #FFFCF7; display: grid; place-items: center; padding: 18px 4px 6px; font-weight: 900; font-size: 16px; text-align: center; }
+    .slot b { position: absolute; top: 4px; left: 8px; font-size: 13px; color: var(--lx-muted); }
+    .slot.is-next { border-color: #8B5CF6; background: #F3EEFF; animation: next-pulse 1.4s ease-in-out infinite; }
+    .slot.is-next span::after { content: '?'; font-size: 22px; color: #8B5CF6; }
+    .slot.is-next b { color: #8B5CF6; }
+    @keyframes next-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, .35); } 50% { box-shadow: 0 0 0 6px rgba(139, 92, 246, 0); } }
+    .slot.is-filled { border-style: solid; border-color: var(--s); background: var(--s-soft); animation: lx-pop .3s; }
+    .slot.is-filled b { color: var(--s-dark); }
+    .pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+    .chip { appearance: none; font: inherit; font-weight: 900; font-size: 19px; padding: 12px 18px; border-radius: 16px; cursor: pointer; color: var(--lx-ink); background: #fff; border: 3px solid var(--lx-line); box-shadow: 0 5px 0 var(--lx-line); touch-action: manipulation; transition: transform .08s, box-shadow .08s; }
+    .chip:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--lx-line); }
+    .chip.is-wrong { border-color: var(--lx-bad); background: var(--lx-bad-soft); animation: lx-shake .35s; }
+    .chip.is-hint { border-color: var(--lx-sun); box-shadow: 0 5px 0 var(--lx-sun), 0 0 0 6px rgba(255, 201, 60, .35); }
+
+    /* ---------- 3. Seasons ---------- */
+    .current { text-align: center; padding: 18px 16px 20px; margin-bottom: 16px; }
+    .current .lbl { margin: 0 0 6px; color: var(--lx-muted); font-weight: 800; }
+    .current .word { display: inline-flex; align-items: center; gap: 12px; font-size: 34px; font-weight: 900; padding: 6px 10px 6px 6px; border-radius: 999px; background: #FFF6E8; animation: lx-pop .3s; }
+    .current .lx-audio { padding: 6px; background: transparent; }
+    .current .lx-audio-icon { width: 46px; height: 46px; }
+    .baskets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .basket { appearance: none; font: inherit; text-align: left; min-height: 150px; padding: 12px; border-radius: 22px; cursor: pointer; color: var(--lx-ink); background: var(--s-soft); border: 3px solid var(--s); box-shadow: 0 6px 0 var(--s-dark); display: flex; flex-direction: column; gap: 8px; touch-action: manipulation; transition: transform .08s, box-shadow .08s; }
+    .basket:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--s-dark); }
+    .basket:focus-visible { outline: 4px solid var(--lx-sun); outline-offset: 3px; }
+    .basket:disabled { cursor: default; }
+    .basket.is-wrong { animation: lx-shake .35s; background: var(--lx-bad-soft); border-color: var(--lx-bad); }
+    .basket.is-right { animation: lx-bounce .4s; }
+    .basket-head { display: flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 900; }
+    .basket-head .ico { font-size: 28px; }
+    .basket ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .basket li { padding: 4px 10px; border-radius: 999px; background: #fff; border: 2px solid var(--s); font-weight: 900; font-size: 15px; animation: lx-pop .3s; }
+    .basket li.was-wrong { border-style: dashed; }
+
+    /* ---------- 4. Dialogue ---------- */
+    .chat { display: flex; flex-direction: column; gap: 12px; }
+    .line { display: flex; align-items: flex-end; gap: 10px; max-width: 92%; }
+    .line.is-right { align-self: flex-end; flex-direction: row-reverse; }
+    .avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: #FFF0D6; }
+    .line.is-right .avatar { background: var(--lx-accent-soft); }
+    .bubble { appearance: none; font: inherit; text-align: left; cursor: pointer; padding: 10px 14px 12px; border-radius: 20px 20px 20px 6px; background: #FFF6E8; border: 3px solid transparent; color: var(--lx-ink); font-weight: 700; font-size: 18px; line-height: 1.4; transition: border-color .15s, background .15s; }
+    .line.is-right .bubble { border-radius: 20px 20px 6px 20px; background: var(--lx-accent-soft); }
+    .bubble .who { display: block; font-size: 13px; font-weight: 900; color: var(--lx-muted); margin-bottom: 2px; }
+    .bubble.is-playing { border-color: var(--lx-primary); background: #FFF0E6; }
+    .play-all { margin: 0 0 16px; }
+    .q { text-align: center; }
+    .q h2 { margin: 0 0 8px; font-size: 23px; font-weight: 900; }
+    .q .lx-audio { margin: 4px auto 18px; }
+    .q .lx-tiles { grid-template-columns: 1fr; }
+    .q .lx-tile { min-height: 64px; flex-direction: row; font-size: 20px; }
+    .builder { text-align: center; }
+    .builder h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+    .answer { min-height: 76px; margin: 14px 0; padding: 10px; border-radius: 18px; border: 3px dashed var(--lx-line); background: #FFFCF7; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+    .answer.is-right { border-style: solid; border-color: var(--lx-good); background: var(--lx-good-soft); }
+    .answer.is-wrong { border-color: var(--lx-bad); background: var(--lx-bad-soft); animation: lx-shake .35s; }
+    .answer .dot { font-size: 26px; font-weight: 900; }
+    .words { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
+    .w { appearance: none; font: inherit; font-weight: 900; font-size: 20px; padding: 10px 16px; border-radius: 14px; cursor: pointer; color: var(--lx-ink); background: #fff; border: 3px solid var(--lx-line); box-shadow: 0 4px 0 var(--lx-line); touch-action: manipulation; }
+    .answer .w { border-color: var(--lx-accent); box-shadow: 0 4px 0 #1F7D72; }
+    .w:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--lx-line); }
+    .w[disabled] { cursor: default; }
+    .builder .tip { margin: 0 0 12px; }
+
+    @media (max-width: 520px) {
+      .step { font-size: 11px; padding: 6px 2px; }
+      .step b { font-size: 16px; }
+      .board { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; }
+      .slot { font-size: 13px; min-height: 50px; padding: 16px 2px 4px; border-radius: 12px; }
+      .slot b { top: 2px; left: 6px; font-size: 11px; }
+      .pool { gap: 8px; margin-top: 12px; }
+      .chip { font-size: 17px; padding: 9px 13px; }
+      .current .word { font-size: 28px; }
+      .basket { min-height: 132px; }
+    }
+  </style>
+</head>
+<body>
+  <script src="../assets/config.js"></script>
+  <script src="../assets/engine.js"></script>
+  <script src="topic.js"></script>
+  <script>
+    var T = window.TOPIC;
+    var el = Lesson.el;
+
+    /* ======================= ДАНІ ======================= */
+
+    var EXTRA_WORDS = [
+      { id: 'calendar', en: 'calendar', uk: 'календар', icon: '📅' },
+      { id: 'season', en: 'season', uk: 'пора року', icon: '🌈' },
+      { id: 'month', en: 'month', uk: 'місяць', icon: '🗓️' },
+      { id: 'year', en: 'year', uk: 'рік', icon: '🌍' }
+    ];
+    var QUIZ_ROUNDS = 8;
+
+    // Підручник, Unit 4, Lesson 1, вправа 1 (с. 56)
+    var DIALOGUE = [
+      { id: 'd1', who: 'Teacher', icon: '👩‍🏫', text: 'Let’s speak about the seasons and the months. How many seasons are there in a year? What are they?' },
+      { id: 'd2', who: 'Pupil', icon: '👧', right: true, text: 'There are four seasons in a year. They are spring, summer, autumn and winter.' },
+      { id: 'd3', who: 'Teacher', icon: '👩‍🏫', text: 'Do you know English months?' },
+      { id: 'd4', who: 'Pupils', icon: '🧒', right: true, text: 'No, we don’t.' },
+      { id: 'd5', who: 'Teacher', icon: '👩‍🏫', text: 'OK, look at this calendar. The months are January, February, March, April, May, June, July, August, September, October, November, December.' },
+      { id: 'd6', who: 'Bohdan', icon: '👦', right: true, text: 'What month is it now?' },
+      { id: 'd7', who: 'Teacher', icon: '👩‍🏫', text: 'It’s December now, Bohdan.' },
+      { id: 'd8', who: 'Bohdan', icon: '👦', right: true, text: 'It’s my birthday in December!' }
+    ];
+    var QUESTIONS = [
+      { id: 'q1', text: 'How many seasons are there in a year?', answer: 'Four.', options: ['Four.', 'Twelve.', 'Two.'] },
+      { id: 'q2', text: 'How many months are there in a year?', answer: 'Twelve.', options: ['Four.', 'Ten.', 'Twelve.'] },
+      { id: 'q3', text: 'What month is it now?', answer: 'It’s December.', options: ['It’s January.', 'It’s December.', 'It’s September.'] },
+      { id: 'q4', text: 'Whose birthday is in December?', answer: 'Bohdan’s.', options: ['The teacher’s.', 'Bohdan’s.', 'Olenka’s.'] }
+    ];
+    var SENTENCES = [
+      { id: 's1', words: ['There', 'are', 'four', 'seasons', 'in', 'a', 'year'] },
+      { id: 's2', words: ['It’s', 'December', 'now'] }
+    ];
+
+    var PARTS = [
+      { key: 'Words', title: 'Words', run: partWords },
+      { key: 'Order', title: 'Months in order', run: partOrder },
+      { key: 'Seasons', title: 'Seasons', run: partSeasons },
+      { key: 'Dialogue', title: 'Dialogue', run: partDialogue }
+    ];
+
+    /* ======================= ДОПОМІЖНЕ ======================= */
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function restart(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
+    function flashWrong(node) { restart(node, 'is-wrong'); setTimeout(function () { node.classList.remove('is-wrong'); }, 700); }
+    function nextButton(label, big, onClick) {
+      return el('button', { type: 'button', 'class': big ? 'lx-btn lx-btn--big' : 'lx-btn lx-btn--accent', onclick: onClick }, label);
+    }
+    function toTop() { window.scrollTo(0, 0); }
+    function cap(s) { return s.charAt(0).toLocaleUpperCase('uk') + s.slice(1); }
+    /* Озвучка сама вмикається трохи згодом, коли дитина вже бачить екран. */
+    var AUTOPLAY_DELAY = 700;
+    function autoPlay(btn) { setTimeout(function () { if (document.body.contains(btn)) btn.play(); }, AUTOPLAY_DELAY); }
+
+    /* ======================= УРОК ======================= */
+
+    var inProgress = false;
+    window.addEventListener('beforeunload', function (e) {
+      if (inProgress) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    Lesson.create({
+      topic: T.topic,
+      task: 'Lesson 1 · Calendar',
+      render: function (stage) {
+        var results = [];
+        inProgress = true;
+
+        var steps = el('div', { 'class': 'steps' });
+        PARTS.forEach(function (p, i) { steps.appendChild(el('div', { 'class': 'step' }, el('b', { text: String(i + 1) }), p.key)); });
+        var area = el('div');
+        stage.appendChild(steps);
+        stage.appendChild(area);
+
+        function go(i) {
+          each(steps.children, function (s, k) {
+            s.classList.toggle('is-now', k === i);
+            s.classList.toggle('is-done', k < i);
+          });
+          area.innerHTML = '';
+          toTop();
+          PARTS[i].run(area, function (res) {
+            res.key = PARTS[i].key;
+            results.push(res);
+            if (i + 1 < PARTS.length) between(i, res); else finish();
+          });
+        }
+
+        function between(i, res) {
+          each(steps.children, function (s, k) { s.classList.toggle('is-done', k <= i); s.classList.remove('is-now'); });
+          area.innerHTML = '';
+          toTop();
+          var share = res.right / res.total;
+          area.appendChild(el('section', { 'class': 'lx-card between' },
+            el('div', { 'class': 'big', 'aria-hidden': 'true', text: share === 1 ? '🌟' : share >= 0.5 ? '👍' : '💪' }),
+            el('h2', { text: 'Частину ' + (i + 1) + ' зроблено!' }),
+            el('p', { text: PARTS[i].title + ': ' + res.right + ' з ' + res.total }),
+            nextButton('Далі: ' + PARTS[i + 1].title + ' →', true, function () { go(i + 1); })));
+        }
+
+        function finish() {
+          var right = 0, total = 0;
+          results.forEach(function (r) { right += r.right; total += r.total; });
+          var brief = results.map(function (r) { return r.key + ' ' + r.right + '/' + r.total; }).join(' · ');
+          var details = results.filter(function (r) { return r.log; })
+            .map(function (r) { return r.key + ': ' + r.log; }).join(' | ');
+          inProgress = false;
+          Lesson.finish({
+            result: right + '/' + total,
+            answers: brief + ' | ' + (details || 'без помилок'),
+            summary: T.praise(right, total) + ' ' + brief + '.'
+          });
+        }
+
+        go(0);
+      }
+    });
+
+    /* ======================= 1. WORDS ======================= */
+
+    function partWords(area, done) {
+      var heard = {};
+      var total = 16 + EXTRA_WORDS.length;
+      var counter = el('p', { 'class': 'hh-count' });
+
+      function wordCard(id, text, uk, icon, season) {
+        var card = el('button', { type: 'button', 'class': 'hh-word' + (season ? ' s-' + season : '') },
+          icon ? el('span', { 'class': 'ico', 'aria-hidden': 'true', text: icon }) : null,
+          el('span', { 'class': 'txt' }, el('span', { 'class': 'en', text: text }), el('span', { 'class': 'uk', text: uk })));
+        card.addEventListener('click', function () {
+          T.say(id);
+          heard[id] = true;
+          card.classList.add('is-heard');
+          restart(card, 'is-playing');
+          updateCounter();
+        });
+        return card;
+      }
+      function updateCounter() {
+        var n = Object.keys(heard).length;
+        counter.textContent = n < total ? 'Прослухано ' + n + ' з ' + total + ' слів' : 'Усі слова прослухано! 👏';
+      }
+
+      area.appendChild(T.intro('Listen and repeat.', 'Натискай на картки, слухай і повторюй слова вголос.'));
+      T.seasonOrder.forEach(function (sid) {
+        var s = T.seasons[sid];
+        var months = T.months.filter(function (m) { return m.season === sid; });
+        if (sid === 'winter') months = [months[2], months[0], months[1]]; // December, January, February
+        var grid = el('div', { 'class': 'hh-grid' });
+        months.forEach(function (m) { grid.appendChild(wordCard(m.id, m.en, m.uk, null, sid)); });
+        area.appendChild(el('section', { 'class': 'lx-card hh-section s-' + sid },
+          el('div', { 'class': 'season-head' }, wordCard(sid, s.en, s.uk, s.icon, sid), el('small', { text: '3 months' })),
+          grid));
+      });
+      var extra = el('div', { 'class': 'hh-grid hh-grid--4' });
+      EXTRA_WORDS.forEach(function (w) { extra.appendChild(wordCard(w.id, w.en, w.uk, w.icon)); });
+      area.appendChild(el('section', { 'class': 'lx-card hh-section' }, el('h2', { 'class': 'hh-section-title', text: 'New words' }), extra));
+      area.appendChild(counter);
+      updateCounter();
+      area.appendChild(el('div', { 'class': 'hh-footer' }, nextButton('Перевір себе →', true, quiz)));
+
+      function quiz() {
+        var pool = T.months.map(function (m) { return { id: m.id, en: m.en, uk: cap(m.uk) }; })
+          .concat(T.seasonOrder.map(function (s) { return { id: s, en: T.seasons[s].en, uk: cap(T.seasons[s].uk) }; }));
+        var rounds = Lesson.shuffle(pool).slice(0, QUIZ_ROUNDS);
+        var step = 0, right = 0, log = [];
+        area.innerHTML = '';
+        area.appendChild(T.intro('Listen and choose.', 'Послухай англійське слово й обери, що воно означає.'));
+        var box = el('section', { 'class': 'lx-card quiz' });
+        var dots = el('div', { 'class': 'lx-progress' });
+        rounds.forEach(function () { dots.appendChild(el('i')); });
+        area.appendChild(box);
+        toTop();
+
+        function ask() {
+          var item = rounds[step];
+          var others = Lesson.shuffle(pool.filter(function (p) { return p.id !== item.id; })).slice(0, 3);
+          var options = Lesson.shuffle(others.concat([item]));
+          each(dots.children, function (d, i) { d.classList.toggle('is-now', i === step); });
+          var sound = Lesson.audio(T.audio(item.id), 'Послухай ще раз');
+          var tiles = el('div', { 'class': 'lx-tiles' });
+          var next = el('div', { 'class': 'hh-footer' });
+          options.forEach(function (opt) {
+            var tile = el('button', { type: 'button', 'class': 'lx-tile', text: opt.uk });
+            tile.addEventListener('click', function () {
+              var ok = opt.id === item.id;
+              if (ok) right++;
+              if (!ok) log.push(item.en + ' → ' + opt.uk);
+              tile.classList.add(ok ? 'is-right' : 'is-wrong');
+              each(tiles.children, function (t) { if (t.textContent === item.uk) t.classList.add('is-right'); t.disabled = true; });
+              dots.children[step].classList.add(ok ? 'is-right' : 'is-wrong');
+              var last = step === rounds.length - 1;
+              next.appendChild(nextButton(last ? 'Готово →' : 'Далі →', false, function () {
+                if (!last) { step++; ask(); return; }
+                done({ right: right, total: rounds.length, log: log.join('; ') });
+              }));
+            });
+            tiles.appendChild(tile);
+          });
+          box.innerHTML = '';
+          box.appendChild(el('h2', { text: 'What does it mean?' }));
+          box.appendChild(dots);
+          box.appendChild(sound);
+          box.appendChild(tiles);
+          box.appendChild(next);
+          autoPlay(sound);
+        }
+        ask();
+      }
+    }
+
+    /* ======================= 2. MONTHS IN ORDER ======================= */
+
+    function partOrder(area, done) {
+      var next = 0, missed = {}, wrongHere = 0;
+      area.appendChild(T.intro('Put the months in order.', 'Натискай місяці по черзі: від January до December.'));
+
+      var slots = [];
+      var board = el('div', { 'class': 'board' }, el('h2', { 'class': 'board-title', text: '📅 CALENDAR' }));
+      T.months.forEach(function (m) {
+        var slot = el('div', { 'class': 'slot' }, el('b', { text: String(m.n) }), el('span'));
+        slots.push(slot);
+        board.appendChild(slot);
+      });
+      area.appendChild(board);
+
+      var tip = el('p', { 'class': 'tip', 'aria-live': 'polite' });
+      var pool = el('div', { 'class': 'pool' });
+      var chips = {};
+      Lesson.shuffle(T.months).forEach(function (m) {
+        var chip = el('button', { type: 'button', 'class': 'chip', text: m.en });
+        chip.addEventListener('click', function () { choose(m, chip); });
+        chips[m.id] = chip;
+        pool.appendChild(chip);
+      });
+      area.appendChild(tip);
+      area.appendChild(pool);
+      markNext();
+
+      function markNext() {
+        slots.forEach(function (s, i) { s.classList.toggle('is-next', i === next); });
+        tip.textContent = next === 0 ? 'Який місяць перший?' : 'Що йде після ' + T.months[next - 1].en + '?';
+      }
+
+      function choose(m, chip) {
+        var want = T.months[next];
+        if (m.id !== want.id) {
+          missed[want.id] = true;
+          wrongHere++;
+          flashWrong(chip);
+          if (wrongHere >= 2) chips[want.id].classList.add('is-hint');
+          return;
+        }
+        T.say(m.id);
+        var slot = slots[next];
+        slot.classList.add('is-filled', 's-' + m.season);
+        slot.lastChild.textContent = m.en;
+        chip.remove();
+        wrongHere = 0;
+        next++;
+        if (next < 12) { markNext(); return; }
+
+        slots.forEach(function (s) { s.classList.remove('is-next'); });
+        tip.textContent = 'Календар готовий! 🎉';
+        var missedNames = T.months.filter(function (x) { return missed[x.id]; }).map(function (x) { return x.en; });
+        area.appendChild(el('div', { 'class': 'hh-footer' }, nextButton('Готово →', true, function () {
+          done({ right: 12 - missedNames.length, total: 12, log: missedNames.join(', ') });
+        })));
+      }
+    }
+
+    /* ======================= 3. SEASONS ======================= */
+
+    function partSeasons(area, done) {
+      var order = Lesson.shuffle(T.months);
+      var step = 0, clean = 0, missed = [], wrongNow = false;
+      area.appendChild(T.intro('Put the months into the seasons.', 'У яку пору року цей місяць? Натисни на потрібний кошик.'));
+
+      var dots = el('div', { 'class': 'lx-progress' });
+      order.forEach(function () { dots.appendChild(el('i')); });
+      var current = el('section', { 'class': 'lx-card current' });
+      area.appendChild(current);
+
+      var baskets = {};
+      var grid = el('div', { 'class': 'baskets' });
+      T.seasonOrder.forEach(function (sid) {
+        var s = T.seasons[sid];
+        var list = el('ul');
+        var b = el('button', { type: 'button', 'class': 'basket s-' + sid, 'aria-label': s.en },
+          el('div', { 'class': 'basket-head' }, el('span', { 'class': 'ico', 'aria-hidden': 'true', text: s.icon }), s.en),
+          list);
+        b.addEventListener('click', function () { choose(sid, b); });
+        baskets[sid] = { btn: b, list: list };
+        grid.appendChild(b);
+      });
+      area.appendChild(grid);
+      var tip = el('p', { 'class': 'tip', 'aria-live': 'polite' });
+      area.appendChild(tip);
+
+      function show() {
+        var m = order[step];
+        each(dots.children, function (d, i) { d.classList.toggle('is-now', i === step); });
+        var sound = Lesson.audio(T.audio(m.id));
+        current.innerHTML = '';
+        current.appendChild(dots);
+        current.appendChild(el('p', { 'class': 'lbl', text: 'Month ' + (step + 1) + ' of 12' }));
+        current.appendChild(el('div', { 'class': 'word' }, sound, m.en));
+        wrongNow = false;
+        tip.textContent = '';
+        autoPlay(sound);
+      }
+
+      function choose(sid, btn) {
+        var m = order[step];
+        if (!m) return;
+        if (sid !== m.season) {
+          if (!wrongNow) missed.push(m.en + ' → ' + T.seasons[sid].en);
+          wrongNow = true;
+          dots.children[step].classList.add('is-wrong');
+          flashWrong(btn);
+          tip.textContent = 'Подумай ще! ' + m.en + ' — не ' + T.seasons[sid].en.toLowerCase() + '.';
+          return;
+        }
+        if (!wrongNow) { clean++; dots.children[step].classList.add('is-right'); }
+        var rank = m.n % 12; // Dec=0, Jan=1 … — у кошику місяці стоять як у календарі
+        var li = el('li', { text: m.en, 'data-rank': String(rank) });
+        if (wrongNow) li.classList.add('was-wrong');
+        var list = baskets[sid].list;
+        var before = Array.prototype.find.call(list.children, function (x) { return Number(x.getAttribute('data-rank')) > rank; });
+        list.insertBefore(li, before || null);
+        restart(btn, 'is-right');
+        step++;
+        if (step < order.length) { setTimeout(show, 450); return; }
+
+        Object.keys(baskets).forEach(function (k) { baskets[k].btn.disabled = true; });
+        current.innerHTML = '';
+        current.appendChild(dots);
+        current.appendChild(el('div', { 'class': 'word', text: '🎉 Well done!' }));
+        tip.textContent = '';
+        area.appendChild(el('div', { 'class': 'hh-footer' }, nextButton('Готово →', true, function () {
+          done({ right: clean, total: 12, log: missed.join(', ') });
+        })));
+      }
+
+      show();
+    }
+
+    /* ======================= 4. DIALOGUE ======================= */
+
+    function partDialogue(area, done) {
+      var right = 0, total = QUESTIONS.length + SENTENCES.length, log = [];
+      var dots = el('div', { 'class': 'lx-progress' });
+      for (var i = 0; i < total; i++) dots.appendChild(el('i'));
+
+      // 4.1 діалог
+      area.appendChild(T.intro('Listen and read.', 'Послухай діалог. Натисни на репліку, щоб почути її ще раз.'));
+      var chat = el('div', { 'class': 'chat' });
+      var seq = null, current = null;
+      var bubbles = DIALOGUE.map(function (d) {
+        var b = el('button', { type: 'button', 'class': 'bubble' }, el('span', { 'class': 'who', text: d.who }), d.text);
+        b.addEventListener('click', function () { stopAll(); playLine(d, b); });
+        chat.appendChild(el('div', { 'class': 'line' + (d.right ? ' is-right' : '') },
+          el('span', { 'class': 'avatar', 'aria-hidden': 'true', text: d.icon }), b));
+        return b;
+      });
+      function playLine(d, b, after) {
+        bubbles.forEach(function (x) { x.classList.remove('is-playing'); });
+        b.classList.add('is-playing');
+        current = new Audio(T.audio(d.id));
+        current.onended = function () { b.classList.remove('is-playing'); if (after) after(); };
+        var p = current.play(); if (p && p.catch) p.catch(function () {});
+      }
+      function stopAll() { seq = null; if (current) current.pause(); bubbles.forEach(function (x) { x.classList.remove('is-playing'); }); }
+      function playAll() {
+        stopAll();
+        var token = seq = {};
+        (function step(i) {
+          if (seq !== token || i >= DIALOGUE.length) return;
+          playLine(DIALOGUE[i], bubbles[i], function () { setTimeout(function () { step(i + 1); }, 350); });
+        })(0);
+      }
+      area.appendChild(el('section', { 'class': 'lx-card' },
+        el('div', { 'class': 'play-all' }, nextButton('▶ Слухати весь діалог', false, playAll)),
+        chat));
+      area.appendChild(el('div', { 'class': 'hh-footer' }, nextButton('До запитань →', true, function () { stopAll(); questions(); })));
+
+      // 4.2 запитання
+      function questions() {
+        var step = 0;
+        area.innerHTML = '';
+        area.appendChild(T.intro('Read and answer.', 'Послухай запитання й обери правильну відповідь.'));
+        var box = el('section', { 'class': 'lx-card q' });
+        area.appendChild(box);
+        toTop();
+
+        function ask() {
+          var q = QUESTIONS[step];
+          each(dots.children, function (d, i) { d.classList.toggle('is-now', i === step); });
+          var sound = Lesson.audio(T.audio(q.id), 'Послухай');
+          var tiles = el('div', { 'class': 'lx-tiles' });
+          var next = el('div', { 'class': 'hh-footer' });
+          Lesson.shuffle(q.options).forEach(function (opt) {
+            var tile = el('button', { type: 'button', 'class': 'lx-tile', text: opt });
+            tile.addEventListener('click', function () {
+              var ok = opt === q.answer;
+              if (ok) right++;
+              if (!ok) log.push(q.text + ' → ' + opt);
+              tile.classList.add(ok ? 'is-right' : 'is-wrong');
+              each(tiles.children, function (t) { if (t.textContent === q.answer) t.classList.add('is-right'); t.disabled = true; });
+              dots.children[step].classList.add(ok ? 'is-right' : 'is-wrong');
+              next.appendChild(nextButton('Далі →', false, function () {
+                step++;
+                if (step < QUESTIONS.length) ask(); else builder();
+              }));
+            });
+            tiles.appendChild(tile);
+          });
+          box.innerHTML = '';
+          box.appendChild(dots);
+          box.appendChild(el('h2', { text: q.text }));
+          box.appendChild(sound);
+          box.appendChild(tiles);
+          box.appendChild(next);
+          autoPlay(sound);
+        }
+        ask();
+      }
+
+      // 4.3 склади речення
+      function builder() {
+        var idx = 0, offset = QUESTIONS.length;
+        area.innerHTML = '';
+        area.appendChild(T.intro('Make a sentence.', 'Натискай слова по порядку, щоб скласти речення з діалогу.'));
+        var box = el('section', { 'class': 'lx-card builder' });
+        area.appendChild(box);
+        toTop();
+
+        function build() {
+          var s = SENTENCES[idx], tries = 0;
+          each(dots.children, function (d, i) { d.classList.toggle('is-now', i === offset + idx); });
+          var answer = el('div', { 'class': 'answer' });
+          var dot = el('span', { 'class': 'dot', text: '.' });
+          var words = el('div', { 'class': 'words' });
+          var tip = el('p', { 'class': 'tip', 'aria-live': 'polite' });
+          var check = el('button', { type: 'button', 'class': 'lx-btn lx-btn--accent', disabled: '' }, 'Перевірити');
+          var after = el('div', { 'class': 'hh-footer' });
+
+          var shuffled = Lesson.shuffle(s.words);
+          if (shuffled.join(' ') === s.words.join(' ')) shuffled.reverse();
+          shuffled.forEach(function (w) {
+            var b = el('button', { type: 'button', 'class': 'w', text: w });
+            b.addEventListener('click', function () {
+              if (b.disabled) return;
+              answer.classList.remove('is-wrong');
+              if (b.parentNode === words) answer.insertBefore(b, dot); else words.appendChild(b);
+              tip.textContent = '';
+              check.disabled = words.children.length > 0;
+            });
+            words.appendChild(b);
+          });
+          answer.appendChild(dot);
+
+          check.addEventListener('click', function () {
+            var got = Array.prototype.filter.call(answer.children, function (c) { return c.classList.contains('w'); })
+              .map(function (c) { return c.textContent; });
+            tries++;
+            if (got.join(' ') !== s.words.join(' ')) {
+              restart(answer, 'is-wrong');
+              tip.textContent = 'Не зовсім. Натисни на слово в рядку, щоб повернути його, і спробуй ще раз.';
+              return;
+            }
+            var first = tries === 1;
+            if (first) right++;
+            if (!first) log.push(s.words.join(' ') + '. (з ' + tries + '-ї спроби)');
+            dots.children[offset + idx].classList.add(first ? 'is-right' : 'is-wrong');
+            answer.classList.add('is-right');
+            each(answer.children, function (c) { c.disabled = true; });
+            check.remove();
+            tip.textContent = first ? 'Чудово! 🎉' : 'Тепер правильно! 👍';
+            T.say(s.id);
+            var last = idx === SENTENCES.length - 1;
+            after.appendChild(nextButton(last ? 'Завершити урок' : 'Далі →', last, function () {
+              if (!last) { idx++; build(); return; }
+              done({ right: right, total: total, log: log.join('; ') });
+            }));
+          });
+
+          box.innerHTML = '';
+          box.appendChild(dots);
+          box.appendChild(el('h2', { text: 'Sentence ' + (idx + 1) + ' of ' + SENTENCES.length }));
+          box.appendChild(answer);
+          box.appendChild(tip);
+          box.appendChild(words);
+          box.appendChild(check);
+          box.appendChild(after);
+        }
+        build();
+      }
+    }
+  </script>
+</body>
+</html>

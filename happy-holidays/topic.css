@@ -1,0 +1,62 @@
+/* Unit 4 · Happy Holidays! — кольори пір року й спільні елементи теми. */
+
+.s-winter { --s: #3E8EDE; --s-dark: #2C6FB3; --s-soft: #E4F1FC; }
+.s-spring { --s: #45B062; --s-dark: #2F8A49; --s-soft: #E3F6E7; }
+.s-summer { --s: #EBC20F; --s-dark: #B89200; --s-soft: #FFF8CC; }
+.s-autumn { --s: #D9480F; --s-dark: #A33508; --s-soft: #FCE1D4; }
+
+.hh-intro { margin: 0 4px 16px; }
+.hh-intro-en { margin: 0; font-size: 22px; font-weight: 900; }
+.hh-intro-uk { margin: 2px 0 0; color: var(--lx-muted); font-weight: 700; }
+
+.hh-section + .hh-section { margin-top: 16px; }
+.hh-section-title { margin: 0 0 12px; font-size: 20px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+
+/* картка слова */
+.hh-word {
+  appearance: none;
+  font: inherit;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 96px;
+  padding: 12px 8px;
+  border-radius: 20px;
+  border: 3px solid var(--s, var(--lx-line));
+  background: var(--s-soft, #fff);
+  box-shadow: 0 5px 0 var(--s-dark, var(--lx-line));
+  color: var(--lx-ink);
+  font-weight: 900;
+  font-size: 19px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .08s, box-shadow .08s;
+}
+.hh-word:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--s-dark, var(--lx-line)); }
+.hh-word:focus-visible { outline: 4px solid var(--lx-sun); outline-offset: 3px; }
+.hh-word .ico { font-size: 30px; line-height: 1; }
+.hh-word .txt { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.hh-word .uk { font-size: 14px; font-weight: 800; color: var(--s-dark, var(--lx-muted)); }
+.hh-word.is-heard::after {
+  content: '✓';
+  position: absolute; top: 6px; right: 8px;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 13px; color: #fff; background: var(--s, var(--lx-good));
+}
+.hh-word.is-playing { animation: lx-bounce .4s; }
+
+.hh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hh-grid--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 520px) {
+  .hh-grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .hh-word { font-size: 17px; min-height: 88px; }
+}
+
+.hh-count { text-align: center; color: var(--lx-muted); font-weight: 800; margin: 14px 0; }
+.hh-footer { margin-top: 18px; }
+.hh-center { text-align: center; }
+.hh-gap { height: 16px; }
