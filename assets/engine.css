@@ -1,0 +1,318 @@
+/* Спільний вигляд завдань. Сторінка може додавати власні стилі поверх цих. */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap');
+
+:root {
+  --lx-bg: #FFF6E8;
+  --lx-ink: #2B2340;
+  --lx-muted: #7A7090;
+  --lx-card: #FFFFFF;
+  --lx-line: #EFE4D2;
+  --lx-primary: #FF7A45;
+  --lx-primary-dark: #DD5A26;
+  --lx-accent: #2FA89A;
+  --lx-accent-soft: #DDF4F0;
+  --lx-good: #29A863;
+  --lx-good-soft: #DDF5E6;
+  --lx-bad: #E5506A;
+  --lx-bad-soft: #FDE3E8;
+  --lx-sun: #FFC93C;
+  --lx-radius: 26px;
+  --lx-shadow: 0 10px 30px rgba(84, 56, 20, .10), 0 2px 6px rgba(84, 56, 20, .06);
+  --lx-font: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html.lx, html.lx body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--lx-bg);
+  color: var(--lx-ink);
+  font-family: var(--lx-font);
+  font-size: 18px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.lx body {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255, 201, 60, .28) 0 90px, transparent 91px),
+    radial-gradient(circle at 96% 30%, rgba(47, 168, 154, .16) 0 130px, transparent 131px),
+    radial-gradient(circle at 12% 92%, rgba(255, 122, 69, .14) 0 120px, transparent 121px),
+    var(--lx-bg);
+  background-attachment: fixed;
+}
+
+.lx-app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- шапка ---------- */
+
+.lx-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  background: var(--lx-card);
+  border-radius: var(--lx-radius);
+  box-shadow: var(--lx-shadow);
+  margin-bottom: 20px;
+}
+
+.lx-topic {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--lx-primary);
+}
+
+.lx-task {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.lx-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.lx-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.lx-chip[hidden] { display: none; }
+.lx-chip--class { background: var(--lx-accent-soft); color: var(--lx-accent); }
+.lx-chip--name { background: #FFF0D6; color: #A65A12; }
+
+/* ---------- сцена й картки ---------- */
+
+.lx-stage { flex: 1; display: flex; flex-direction: column; }
+.lx-stage--center { justify-content: center; align-items: center; }
+
+.lx-card {
+  background: var(--lx-card);
+  border-radius: var(--lx-radius);
+  box-shadow: var(--lx-shadow);
+  padding: 24px;
+}
+
+.lx-screen {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+  padding: 36px 28px 32px;
+  animation: lx-pop .35s cubic-bezier(.2, 1.4, .5, 1) both;
+}
+
+.lx-screen-icon {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  font-size: 52px;
+  border-radius: 50%;
+  background: #FFF0D6;
+}
+
+.lx-screen-title { margin: 0 0 8px; font-size: 28px; font-weight: 900; line-height: 1.2; }
+.lx-screen-text { margin: 0 0 8px; color: var(--lx-muted); font-weight: 700; }
+.lx-note { margin: 14px 0 0; font-size: 15px; font-weight: 800; color: var(--lx-good); }
+.lx-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+
+.lx-wave { animation: lx-wave 1.6s ease-in-out .3s 2; transform-origin: 70% 70%; }
+.lx-done .lx-screen-icon { background: #FFF3C4; animation: lx-star 1s cubic-bezier(.2, 1.4, .5, 1) both; }
+
+/* ---------- форма імені ---------- */
+
+.lx-name { text-align: left; }
+.lx-name .lx-screen-icon, .lx-name .lx-screen-title { text-align: center; }
+.lx-name .lx-screen-title { margin-bottom: 20px; }
+
+.lx-label { display: block; font-weight: 800; margin: 0 0 8px 4px; }
+
+.lx-input {
+  width: 100%;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--lx-ink);
+  padding: 15px 18px;
+  border: 3px solid var(--lx-line);
+  border-radius: 18px;
+  background: #FFFCF7;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.lx-input::placeholder { color: #B9AFC6; font-weight: 600; }
+.lx-input:focus { border-color: var(--lx-accent); box-shadow: 0 0 0 5px var(--lx-accent-soft); }
+.lx-input.is-invalid { border-color: var(--lx-bad); box-shadow: 0 0 0 5px var(--lx-bad-soft); animation: lx-shake .35s; }
+
+.lx-error { min-height: 1.4em; margin: 8px 4px 14px; color: var(--lx-bad); font-size: 16px; font-weight: 800; }
+.lx-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; opacity: 0; }
+
+/* ---------- кнопки ---------- */
+
+.lx-btn {
+  --c: var(--lx-primary);
+  --d: var(--lx-primary-dark);
+  appearance: none;
+  border: 0;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 24px;
+  border-radius: 18px;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--c);
+  box-shadow: 0 6px 0 var(--d);
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s, filter .15s;
+  touch-action: manipulation;
+}
+.lx-btn:hover { filter: brightness(1.05); }
+.lx-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--d); }
+.lx-btn:focus-visible { outline: 4px solid var(--lx-sun); outline-offset: 3px; }
+.lx-btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: 0 6px 0 var(--d); }
+.lx-btn--big { min-height: 64px; font-size: 22px; }
+.lx-btn--accent { --c: var(--lx-accent); --d: #1F7D72; }
+.lx-btn--ghost { --c: #FFF; --d: var(--lx-line); color: var(--lx-ink); border: 3px solid var(--lx-line); }
+
+/* ---------- кнопка озвучки ---------- */
+
+.lx-audio {
+  appearance: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 10px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--lx-ink);
+  background: var(--lx-accent-soft);
+  cursor: pointer;
+  transition: transform .1s;
+  touch-action: manipulation;
+}
+.lx-audio:active { transform: scale(.95); }
+.lx-audio:focus-visible { outline: 4px solid var(--lx-sun); outline-offset: 3px; }
+.lx-audio-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--lx-accent);
+  box-shadow: 0 4px 0 #1F7D72;
+}
+.lx-audio:not(:has(.lx-audio-label)) { padding: 10px; }
+.lx-audio.is-playing .lx-audio-icon { animation: lx-pulse .9s ease-in-out infinite; }
+
+/* ---------- плитки вибору (для завдань) ---------- */
+
+.lx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+
+.lx-tile {
+  appearance: none;
+  font: inherit;
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--lx-ink);
+  background: var(--lx-card);
+  border: 4px solid var(--lx-line);
+  border-radius: 22px;
+  padding: 16px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--lx-line);
+  transition: transform .08s, box-shadow .08s, border-color .15s, background .15s;
+  touch-action: manipulation;
+}
+.lx-tile:hover { border-color: #F3C9A9; }
+.lx-tile:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--lx-line); }
+.lx-tile:focus-visible { outline: 4px solid var(--lx-sun); outline-offset: 3px; }
+.lx-tile.is-right { border-color: var(--lx-good); background: var(--lx-good-soft); box-shadow: 0 6px 0 var(--lx-good); animation: lx-bounce .4s; }
+.lx-tile.is-wrong { border-color: var(--lx-bad); background: var(--lx-bad-soft); box-shadow: 0 6px 0 var(--lx-bad); animation: lx-shake .35s; }
+.lx-tile[disabled] { cursor: default; }
+.lx-tile[disabled]:not(.is-right):not(.is-wrong) { opacity: .45; }
+
+/* ---------- крапки прогресу ---------- */
+
+.lx-progress { display: flex; gap: 8px; justify-content: center; margin: 4px 0 18px; }
+.lx-progress i { width: 14px; height: 14px; border-radius: 50%; background: var(--lx-line); transition: background .2s, transform .2s; }
+.lx-progress i.is-now { background: var(--lx-primary); transform: scale(1.25); }
+.lx-progress i.is-right { background: var(--lx-good); }
+.lx-progress i.is-wrong { background: var(--lx-bad); }
+
+/* ---------- завантаження ---------- */
+
+.lx-loading { margin: auto; display: flex; gap: 10px; padding: 40px; }
+.lx-loading span { width: 16px; height: 16px; border-radius: 50%; background: var(--lx-primary); animation: lx-dots 1s ease-in-out infinite; }
+.lx-loading span:nth-child(2) { animation-delay: .15s; background: var(--lx-sun); }
+.lx-loading span:nth-child(3) { animation-delay: .3s; background: var(--lx-accent); }
+
+/* ---------- конфеті ---------- */
+
+.lx-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+.lx-confetti i {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  animation-name: lx-fall;
+  animation-timing-function: cubic-bezier(.25, .6, .5, 1);
+  animation-fill-mode: forwards;
+}
+
+/* ---------- анімації ---------- */
+
+@keyframes lx-pop { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes lx-wave { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(16deg); } 40%, 80% { transform: rotate(-8deg); } }
+@keyframes lx-star { from { transform: scale(.3) rotate(-30deg); } to { transform: none; } }
+@keyframes lx-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+@keyframes lx-bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes lx-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes lx-dots { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-10px); opacity: 1; } }
+@keyframes lx-fall {
+  to { transform: translate(var(--drift), 105vh) rotate(var(--spin)); opacity: .9; }
+}
+
+@media (max-width: 520px) {
+  html.lx, html.lx body { font-size: 17px; }
+  .lx-app { padding: 10px 10px 32px; }
+  .lx-top { padding: 12px 16px; border-radius: 22px; }
+  .lx-task { font-size: 21px; }
+  .lx-screen { padding: 28px 20px 24px; }
+  .lx-screen-title { font-size: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

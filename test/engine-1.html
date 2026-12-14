@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF6E8">
+  <title>Перевірка рушія</title>
+  <link rel="stylesheet" href="../assets/engine.css">
+  <style>
+    .voice-card { margin-bottom: 18px; }
+    .voice-card h2, .quiz h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+    .voice-card p { margin: 0 0 16px; color: var(--lx-muted); font-weight: 700; }
+    .voices { display: grid; gap: 12px; }
+    .voice {
+      display: flex; align-items: center; gap: 14px; padding: 8px 10px;
+      border: 3px solid var(--lx-line); border-radius: 22px; cursor: pointer;
+    }
+    .voice:has(input:checked) { border-color: var(--lx-accent); background: var(--lx-accent-soft); }
+    .voice input { width: 24px; height: 24px; accent-color: var(--lx-accent); margin-left: auto; }
+    .voice-name { font-weight: 900; }
+    .voice-name small { display: block; color: var(--lx-muted); font-weight: 700; font-size: 15px; }
+
+    .quiz { text-align: center; }
+    .quiz .lx-audio { margin: 8px auto 20px; }
+    .quiz .lx-tiles { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .quiz .lx-tile { min-height: 104px; padding: 10px; }
+    .pic { font-size: clamp(44px, 12vw, 64px); line-height: 1; }
+    .next { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <script src="../assets/config.js"></script>
+  <script src="../assets/engine.js"></script>
+  <script>
+    var VOICES = [
+      { id: 'af_heart',  title: 'Голос 1', note: 'американська англійська, жіночий' },
+      { id: 'bf_emma',   title: 'Голос 2', note: 'британська англійська, жіночий' },
+      { id: 'bm_george', title: 'Голос 3', note: 'британська англійська, чоловічий' }
+    ];
+    var WORDS = [
+      { word: 'cat', pic: '🐱' },
+      { word: 'dog', pic: '🐶' },
+      { word: 'cow', pic: '🐮' }
+    ];
+
+    Lesson.create({
+      topic: 'Тест',
+      task: 'Перевірка рушія',
+      render: function (stage) {
+        var el = Lesson.el;
+        var voice = VOICES[0].id;
+
+        // 1. Вибір голосу: кожен голос можна послухати
+        var list = el('div', { 'class': 'voices' });
+        VOICES.forEach(function (v, i) {
+          var radio = el('input', { type: 'radio', name: 'voice', value: v.id });
+          if (i === 0) radio.checked = true;
+          radio.addEventListener('change', function () { voice = v.id; });
+          list.appendChild(el('label', { 'class': 'voice' },
+            Lesson.audio('audio/intro-' + v.id + '.m4a'),
+            el('span', { 'class': 'voice-name' }, v.title, el('small', { text: v.note })),
+            radio));
+        });
+        stage.appendChild(el('section', { 'class': 'lx-card voice-card' },
+          el('h2', { text: 'Послухай голоси' }),
+          el('p', { text: 'Обери голос, яким звучатимуть слова в завданні.' }),
+          list));
+
+        // 2. Міні-завдання: послухай слово й обери картинку
+        var quiz = el('section', { 'class': 'lx-card quiz' });
+        stage.appendChild(quiz);
+
+        var order = Lesson.shuffle(WORDS);
+        var step = 0, right = 0, log = [];
+        var dots = el('div', { 'class': 'lx-progress' });
+        order.forEach(function () { dots.appendChild(el('i')); });
+
+        function ask() {
+          var item = order[step];
+          quiz.innerHTML = '';
+          Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('is-now', i === step); });
+          var sound = Lesson.audio('audio/' + item.word + '-' + voice + '.m4a', 'Послухай');
+          var tiles = el('div', { 'class': 'lx-tiles' });
+          Lesson.shuffle(WORDS).forEach(function (opt) {
+            var tile = el('button', { type: 'button', 'class': 'lx-tile', 'aria-label': opt.word },
+              el('span', { 'class': 'pic', 'aria-hidden': 'true', text: opt.pic }));
+            tile.addEventListener('click', function () {
+              var ok = opt.word === item.word;
+              if (ok) right++;
+              log.push(item.word + ': ' + opt.word + (ok ? ' ✓' : ' ✗'));
+              tile.classList.add(ok ? 'is-right' : 'is-wrong');
+              dots.children[step].classList.add(ok ? 'is-right' : 'is-wrong');
+              Array.prototype.forEach.call(tiles.children, function (t) { t.disabled = true; });
+              var last = step === order.length - 1;
+              quiz.appendChild(el('div', { 'class': 'next' },
+                el('button', { type: 'button', 'class': 'lx-btn lx-btn--accent', onclick: function () {
+                  if (!last) { step++; ask(); return; }
+                  Lesson.finish({
+                    result: right + '/' + order.length,
+                    answers: log.join('; ') + ' · голос ' + voice,
+                    summary: 'Правильно ' + right + ' з ' + order.length + '.'
+                  });
+                } }, last ? 'Завершити' : 'Далі →')));
+            });
+            tiles.appendChild(tile);
+          });
+          quiz.appendChild(el('h2', { text: 'Послухай і обери картинку' }));
+          quiz.appendChild(dots);
+          quiz.appendChild(sound);
+          quiz.appendChild(tiles);
+        }
+        ask();
+      }
+    });
+  </script>
+</body>
+</html>
