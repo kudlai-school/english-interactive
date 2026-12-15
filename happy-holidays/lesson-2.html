@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF6E8">
+  <title>Lessons 2–3 · Birthday Party</title>
+  <link rel="stylesheet" href="../assets/engine.css">
+  <link rel="stylesheet" href="topic.css">
+  <style>
+    :root { --in: #E0A400; --in-dark: #9A6E00; --in-soft: #FFF3D6; --at: #8B5CF6; --at-dark: #5B32C9; --at-soft: #EFE9FF; }
+
+    /* ---------- кроки уроку ---------- */
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0 0 18px; }
+    .step { padding: 8px 2px; border-radius: 16px; text-align: center; background: #fff; box-shadow: var(--lx-shadow); font-size: 12px; font-weight: 900; color: var(--lx-muted); line-height: 1.2; }
+    .step b { display: block; font-size: 18px; }
+    .step.is-now { background: var(--lx-primary); color: #fff; }
+    .step.is-done { background: var(--lx-good-soft); color: var(--lx-good); }
+
+    .between { text-align: center; }
+    .between .big { font-size: 56px; line-height: 1; margin-bottom: 8px; }
+    .between h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
+    .between p { margin: 0 0 18px; color: var(--lx-muted); font-weight: 800; }
+    .tip { text-align: center; min-height: 1.5em; margin: 12px 0 0; font-weight: 800; color: var(--lx-muted); }
+
+    /* ---------- 1. Words ---------- */
+    .hh-word .pic { width: 64px; height: 64px; display: grid; place-items: center; font-size: 42px; line-height: 1; }
+    .hh-word .pic img { max-width: 64px; max-height: 64px; width: auto; height: auto; object-fit: contain; border-radius: 10px; }
+    .hh-word .pic svg { width: 56px; height: 56px; }
+    .words-grid .hh-word { min-height: 150px; }
+    .quiz { text-align: center; }
+    .quiz h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+    .quiz .lx-audio { margin: 6px auto 18px; }
+    .quiz .lx-tiles { grid-template-columns: repeat(2, 1fr); }
+    .quiz .lx-tile { min-height: 76px; font-size: 19px; }
+
+    /* ---------- 2. Birthdays ---------- */
+    .kid { text-align: center; }
+    .kid .face { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: var(--lx-shadow); display: block; margin: 8px auto 6px; }
+    .kid .nm { font-size: 22px; font-weight: 900; }
+    .kid h2 { margin: 6px 0 4px; font-size: 22px; font-weight: 900; }
+    .kid .lx-audio { margin: 4px auto 8px; }
+    .kid .said { min-height: 30px; font-size: 21px; font-weight: 900; color: var(--lx-good); }
+    .balloons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 14px; margin: 14px 0 6px; }
+    .balloon { appearance: none; font: inherit; position: relative; justify-self: center; width: 128px; height: 108px; margin-bottom: 24px; border: 0; cursor: pointer; color: #fff; font-weight: 900; font-size: 19px;
+      border-radius: 50% 50% 46% 46% / 54% 54% 46% 46%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.45) 0 12%, transparent 13%), var(--s); box-shadow: inset -8px -10px 0 rgba(0,0,0,.10); text-shadow: 0 1px 2px rgba(0,0,0,.25); touch-action: manipulation; transition: transform .12s; }
+    .balloon::before { content: ''; position: absolute; bottom: -7px; left: 50%; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top: 9px solid var(--s-dark); }
+    .balloon::after { content: ''; position: absolute; top: 100%; left: 50%; width: 2px; height: 26px; margin-top: 2px; background: #B9AB95; }
+    .balloon:active { transform: scale(.95); }
+    .balloon.is-right { outline: 5px solid var(--lx-good); outline-offset: 4px; animation: lx-bounce .4s; }
+    .balloon.is-wrong { outline: 5px solid var(--lx-bad); outline-offset: 4px; animation: lx-shake .35s; opacity: .6; }
+    .balloon[disabled] { cursor: default; }
+
+    /* ---------- 3. Clock ---------- */
+    .clocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .clk { appearance: none; font: inherit; background: #fff; border: 4px solid var(--lx-line); border-radius: 22px; padding: 10px 6px; cursor: pointer; box-shadow: 0 5px 0 var(--lx-line); touch-action: manipulation; }
+    .clk svg { width: 100%; max-width: 120px; height: auto; display: block; margin: 0 auto; }
+    .clk.is-right { border-color: var(--lx-good); background: var(--lx-good-soft); animation: lx-bounce .4s; }
+    .clk.is-wrong { border-color: var(--lx-bad); background: var(--lx-bad-soft); animation: lx-shake .35s; }
+    .clk[disabled] { cursor: default; }
+
+    /* ---------- 4. In / at ---------- */
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+    .legend div { border-radius: 18px; padding: 10px 12px; font-weight: 800; font-size: 15px; line-height: 1.3; }
+    .legend b { display: block; font-size: 26px; font-weight: 900; }
+    .legend .in { background: var(--in-soft); border: 3px solid var(--in); }
+    .legend .in b { color: var(--in-dark); }
+    .legend .at { background: var(--at-soft); border: 3px solid var(--at); }
+    .legend .at b { color: var(--at-dark); }
+    .dotico { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--at); vertical-align: -2px; }
+    .sent { text-align: center; }
+    .sent .txt { font-size: 27px; font-weight: 900; line-height: 1.5; margin: 10px 0 18px; }
+    .gap { display: inline-block; min-width: 64px; padding: 0 10px; border-radius: 12px; border: 3px dashed var(--lx-line); background: #FFFCF7; color: transparent; }
+    .gap.f-in { border-style: solid; border-color: var(--in); background: var(--in-soft); color: var(--in-dark); animation: lx-pop .3s; }
+    .gap.f-at { border-style: solid; border-color: var(--at); background: var(--at-soft); color: var(--at-dark); animation: lx-pop .3s; }
+    .ia-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ia { appearance: none; font: inherit; font-size: 34px; font-weight: 900; padding: 18px 8px; border-radius: 22px; cursor: pointer; touch-action: manipulation; transition: transform .08s; }
+    .ia.in { background: var(--in-soft); border: 4px solid var(--in); color: var(--in-dark); box-shadow: 0 6px 0 var(--in); }
+    .ia.at { background: var(--at-soft); border: 4px solid var(--at); color: var(--at-dark); box-shadow: 0 6px 0 var(--at); }
+    .ia:active { transform: translateY(4px); }
+    .ia small { display: block; font-size: 14px; font-weight: 800; }
+    .ia.is-wrong { animation: lx-shake .35s; opacity: .55; }
+    .ia[disabled] { cursor: default; }
+
+    /* ---------- 5. Party ---------- */
+    .scene { display: block; width: 100%; border-radius: 18px; margin: 0 0 14px; }
+    .chat { display: flex; flex-direction: column; gap: 12px; }
+    .line { display: flex; align-items: flex-end; gap: 10px; max-width: 92%; }
+    .line.is-right { align-self: flex-end; flex-direction: row-reverse; }
+    .avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+    .bubble { appearance: none; font: inherit; text-align: left; cursor: pointer; padding: 10px 14px 12px; border-radius: 20px 20px 20px 6px; background: #FFF6E8; border: 3px solid transparent; color: var(--lx-ink); font-weight: 700; font-size: 18px; line-height: 1.4; transition: border-color .15s, background .15s; }
+    .line.is-right .bubble { border-radius: 20px 20px 6px 20px; background: var(--lx-accent-soft); }
+    .bubble .who { display: block; font-size: 13px; font-weight: 900; color: var(--lx-muted); margin-bottom: 2px; }
+    .bubble.is-playing { border-color: var(--lx-primary); background: #FFF0E6; }
+    .play-all { margin: 0 0 16px; }
+    .q { text-align: center; }
+    .q h2 { margin: 0 0 8px; font-size: 23px; font-weight: 900; }
+    .q .lx-audio { margin: 4px auto 18px; }
+    .q .lx-tiles { grid-template-columns: 1fr; }
+    .q .lx-tile { min-height: 62px; flex-direction: row; font-size: 20px; }
+
+    .inv-pics { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 12px; }
+    .inv-pics img { height: 96px; }
+    .inv-pics .rolly { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+    .inv-pics svg { width: 92px; height: 92px; }
+    .card-inv { position: relative; margin: 0 auto 14px; max-width: 420px; padding: 16px 18px; border-radius: 18px; background: #FFFDF8; border: 3px solid #E9B44C; box-shadow: 0 6px 0 #F3D9A4; font-size: 20px; font-weight: 800; line-height: 1.7; text-align: left; }
+    .card-inv .slot2 { display: inline-block; min-width: 120px; padding: 0 10px; border-radius: 10px; border: 3px dashed var(--lx-line); background: #fff; color: transparent; line-height: 1.4; }
+    .card-inv .slot2.is-next { border-color: var(--lx-accent); background: var(--lx-accent-soft); }
+    .card-inv .slot2.is-filled { border-style: solid; border-color: var(--lx-good); background: var(--lx-good-soft); color: var(--lx-ink); animation: lx-pop .3s; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .chip { appearance: none; font: inherit; font-weight: 900; font-size: 18px; padding: 11px 16px; border-radius: 16px; cursor: pointer; color: var(--lx-ink); background: #fff; border: 3px solid var(--lx-line); box-shadow: 0 5px 0 var(--lx-line); touch-action: manipulation; }
+    .chip.is-wrong { border-color: var(--lx-bad); background: var(--lx-bad-soft); animation: lx-shake .35s; }
+
+    @media (max-width: 520px) {
+      .step { font-size: 10px; padding: 6px 1px; }
+      .step b { font-size: 16px; }
+      .balloon { width: 116px; height: 98px; font-size: 17px; }
+      .sent .txt { font-size: 23px; }
+      .ia { font-size: 30px; }
+      .card-inv { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <script src="../assets/config.js"></script>
+  <script src="../assets/engine.js"></script>
+  <script src="topic.js"></script>
+  <script>
+  (function () {
+    var T = window.TOPIC;
+    var el = Lesson.el;
+
+    /* ======================= ДАНІ ======================= */
+
+    var WORDS = [
+      { id: 'w-birthday', en: 'birthday', uk: 'день народження', img: 'img/w-cake.jpg' },
+      { id: 'w-party', en: 'party', uk: 'свято, вечірка', img: 'img/w-hats.jpg' },
+      { id: 'w-happy', en: 'Happy birthday!', uk: 'З днем народження!', img: 'img/w-blow.jpg' },
+      { id: 'w-present', en: 'present', uk: 'подарунок', img: 'img/w-present.jpg' },
+      { id: 'w-cafe', en: 'café', uk: 'кафе', img: 'img/cafe-red-rabbit.jpg' },
+      { id: 'w-oclock', en: 'o’clock', uk: 'година (рівно)', clock: 5 },
+      { id: 'w-when', en: 'When?', uk: 'Коли?', icon: '🕔' },
+      { id: 'w-where', en: 'Where?', uk: 'Де?', icon: '📍' },
+      { id: 'w-hurray', en: 'Hurray!', uk: 'Ура!', img: 'img/w-balloons.jpg' }
+    ];
+    var QUIZ_ROUNDS = 6;
+
+    var PEOPLE = {
+      teacher: { nm: 'Tetiana Ivanivna', img: 'img/teacher.jpg' },
+      bohdan: { nm: 'Bohdan', img: 'img/bohdan.jpg' },
+      svitlana: { nm: 'Svitlana', img: 'img/svitlana.jpg' },
+      olenka: { nm: 'Olenka', img: 'img/olenka.jpg' },
+      vlad: { nm: 'Vlad', img: 'img/vlad.jpg' },
+      children: { nm: 'Children', img: 'img/children.jpg' },
+      pam: { nm: 'Pam', img: 'img/pam.jpg' },
+      nick: { nm: 'Nick', img: 'img/nick.jpg' },
+      polly: { nm: 'Polly', img: 'img/polly.jpg' },
+      rolly: { nm: 'Rolly', img: 'img/rolly.jpg' }
+    };
+
+    // Хто коли народився (підручник, Lesson 2, і нові діти)
+    var BIRTHDAYS = [
+      { k: 'svitlana', month: 'september' }, { k: 'olenka', month: 'february' }, { k: 'vlad', month: 'may' },
+      { k: 'pam', month: 'march' }, { k: 'nick', month: 'november' }, { k: 'polly', month: 'april' }
+    ];
+
+    var CLOCK_ROUNDS = 5;
+
+    var INAT = [
+      { id: 'ia1', a: 'My birthday is', b: 'May.', w: 'in' },
+      { id: 'ia2', a: 'The party is', b: '4 o’clock.', w: 'at' },
+      { id: 'ia3', a: 'Bohdan’s birthday is', b: 'December.', w: 'in' },
+      { id: 'ia4', a: 'Come to my party', b: '6 o’clock!', w: 'at' },
+      { id: 'ia5', a: 'My birthday is', b: 'summer.', w: 'in' },
+      { id: 'ia6', a: 'The party is in the café', b: '5 o’clock.', w: 'at' }
+    ];
+
+    // Підручник, Unit 4, Lesson 3, вправа 1 (с. 60)
+    var DIALOGUE = [
+      { id: 'p1', k: 'teacher', text: 'Good morning, children! How are you today?' },
+      { id: 'p2', k: 'children', right: true, text: 'Good morning! We are fine, thank you.' },
+      { id: 'p3', k: 'teacher', text: 'Come to me, Bohdan. This is for you. Happy birthday!' },
+      { id: 'p4', k: 'children', right: true, text: 'Happy birthday, Bohdan!' },
+      { id: 'p5', k: 'bohdan', right: true, text: 'Thank you! Come to my birthday party!' },
+      { id: 'p6', k: 'svitlana', right: true, text: 'OK! When is your birthday party?' },
+      { id: 'p7', k: 'vlad', right: true, text: 'Where is your birthday party?' },
+      { id: 'p8', k: 'bohdan', right: true, text: 'My birthday party is in the “Red Rabbit” café at 5 o’clock.' },
+      { id: 'p9', k: 'children', right: true, text: 'Hurray!' }
+    ];
+    var QUESTIONS = [
+      { id: 'pq1', text: 'Whose birthday is it today?', answer: 'It’s Bohdan’s birthday.', options: ['It’s Bohdan’s birthday.', 'It’s Vlad’s birthday.', 'It’s Olenka’s birthday.'] },
+      { id: 'pq2', text: 'When is Bohdan’s birthday party?', answer: 'At 5 o’clock.', options: ['At 5 o’clock.', 'At 4 o’clock.', 'In December.'] },
+      { id: 'pq3', text: 'Where is Bohdan’s birthday party?', answer: 'In the “Red Rabbit” café.', options: ['In the “Red Rabbit” café.', 'In the “Pizza Café”.', 'At school.'] }
+    ];
+    // Листівка Роллі (як у зошиті, Lesson 3, вправа 3)
+    var CARD_GAPS = [
+      { answer: '6 o’clock', options: ['6 o’clock', '4 o’clock'] },
+      { answer: 'Hot Chocolate café', options: ['Hot Chocolate café', 'Pizza Café'] }
+    ];
+
+    var PARTS = [
+      { key: 'Words', title: 'Words', run: partWords },
+      { key: 'Birthdays', title: 'Birthdays', run: partBirthdays },
+      { key: 'Clock', title: 'What time is it?', run: partClock },
+      { key: 'In/At', title: 'In or at?', run: partInAt },
+      { key: 'Party', title: 'Bohdan’s party', run: partParty }
+    ];
+
+    /* ======================= ДОПОМІЖНЕ ======================= */
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function restart(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
+    function flashWrong(node) { restart(node, 'is-wrong'); setTimeout(function () { node.classList.remove('is-wrong'); }, 700); }
+    function nextButton(label, big, onClick) {
+      return el('button', { type: 'button', 'class': big ? 'lx-btn lx-btn--big' : 'lx-btn lx-btn--accent', onclick: onClick }, label);
+    }
+    function toTop() { window.scrollTo(0, 0); }
+    function monthOf(id) { return T.months.filter(function (m) { return m.id === id; })[0]; }
+    var HOUR_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+    /* Озвучка сама вмикається трохи згодом, коли дитина вже бачить екран. */
+    var AUTOPLAY_DELAY = 700;
+    function autoPlay(btn) { setTimeout(function () { if (document.body.contains(btn)) btn.play(); }, AUTOPLAY_DELAY); }
+
+    function clockSvg(h) {
+      var ang = h * 30 * Math.PI / 180, hx = 50 + 22 * Math.sin(ang), hy = 50 - 22 * Math.cos(ang), nums = '';
+      for (var i = 1; i <= 12; i++) {
+        var r = i * 30 * Math.PI / 180;
+        nums += '<text x="' + (50 + 36 * Math.sin(r)).toFixed(1) + '" y="' + (50 - 36 * Math.cos(r) + 4.2).toFixed(1) +
+          '" font-size="12" font-weight="900" text-anchor="middle" fill="#2B2340">' + i + '</text>';
+      }
+      return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#2B2340" stroke-width="4"/>' + nums +
+        '<line x1="50" y1="50" x2="50" y2="19" stroke="#3E8EDE" stroke-width="4" stroke-linecap="round"/>' +
+        '<line x1="50" y1="50" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#E5506A" stroke-width="6" stroke-linecap="round"/>' +
+        '<circle cx="50" cy="50" r="4" fill="#2B2340"/></svg>';
+    }
+
+    /* ======================= УРОК ======================= */
+
+    var inProgress = false;
+    window.addEventListener('beforeunload', function (e) {
+      if (inProgress) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    Lesson.create({
+      topic: T.topic,
+      task: 'Lessons 2–3 · Birthday Party',
+      render: function (stage) {
+        var results = [];
+        inProgress = true;
+
+        var steps = el('div', { 'class': 'steps' });
+        PARTS.forEach(function (p, i) { steps.appendChild(el('div', { 'class': 'step' }, el('b', { text: String(i + 1) }), p.key)); });
+        var area = el('div');
+        stage.appendChild(steps);
+        stage.appendChild(area);
+
+        function go(i) {
+          each(steps.children, function (s, k) {
+            s.classList.toggle('is-now', k === i);
+            s.classList.toggle('is-done', k < i);
+          });
+          area.innerHTML = '';
+          toTop();
+          PARTS[i].run(area, function (res) {
+            res.key = PARTS[i].key;
+            results.push(res);
+            if (i + 1 < PARTS.length) between(i, res); else finish();
+          });
+        }
+
+        function between(i, res) {
+          each(steps.children, function (s, k) { s.classList.toggle('is-done', k <= i); s.classList.remove('is-now'); });
+          area.innerHTML = '';
+          toTop();
+          var share = res.right / res.total;
+          area.appendChild(el('section', { 'class': 'lx-card between' },
+            el('div', { 'class': 'big', 'aria-hidden': 'true', text: share === 1 ? '🌟' : share >= 0.5 ? '👍' : '💪' }),
+            el('h2', { text: 'Частину ' + (i + 1) + ' зроблено!' }),
+            el('p', { text: PARTS[i].title + ': ' + res.right + ' з ' + res.total }),
+            nextButton('Далі: ' + PARTS[i + 1].title + ' →', true, function () { go(i + 1); })));
+        }
+
+        function finish() {
+          var right = 0, total = 0;
+          results.forEach(function (r) { right += r.right; total += r.total; });
+          var brief = results.map(function (r) { return r.key + ' ' + r.right + '/' + r.total; }).join(' · ');
+          var details = results.filter(function (r) { return r.log; })
+            .map(function (r) { return r.key + ': ' + r.log; }).join(' | ');
+          inProgress = false;
+          Lesson.finish({
+            result: right + '/' + total,
+            answers: brief + ' | ' + (details || 'без помилок'),
+            summary: T.praise(right, total) + ' ' + brief + '.'
+          });
+        }
+
+        go(0);
+      }
+    });
+
+    /* ======================= 1. WORDS ======================= */
+
+    function wordPic(w) {
+      if (w.img) return el('span', { 'class': 'pic', 'aria-hidden': 'true' }, el('img', { src: w.img, alt: '' }));
+      if (w.clock) return el('span', { 'class': 'pic', 'aria-hidden': 'true', html: clockSvg(w.clock) });
+      return el('span', { 'class': 'pic', 'aria-hidden': 'true', text: w.icon });
+    }
+
+    function partWords(area, done) {
+      var heard = {};
+      var counter = el('p', { 'class': 'hh-count' });
+      function updateCounter() {
+        var n = Object.keys(heard).length;
+        counter.textContent = n < WORDS.length ? 'Прослухано ' + n + ' з ' + WORDS.length + ' слів' : 'Усі слова прослухано! 👏';
+      }
+
+      area.appendChild(T.intro('Listen and repeat.', 'Натискай на картки, слухай і повторюй слова вголос.'));
+      var grid = el('div', { 'class': 'hh-grid words-grid' });
+      WORDS.forEach(function (w) {
+        var card = el('button', { type: 'button', 'class': 'hh-word' }, wordPic(w),
+          el('span', { 'class': 'txt' }, el('span', { 'class': 'en', text: w.en }), el('span', { 'class': 'uk', text: w.uk })));
+        card.addEventListener('click', function () {
+          T.say(w.id);
+          heard[w.id] = true;
+          card.classList.add('is-heard');
+          restart(card, 'is-playing');
+          updateCounter();
+        });
+        grid.appendChild(card);
+      });
+      area.appendChild(el('section', { 'class': 'lx-card hh-section' }, grid));
+      area.appendChild(counter);
+      updateCounter();
+      area.appendChild(el('div', { 'class': 'hh-footer' }, nextButton('Перевір себе →', true, quiz)));
+
+      function quiz() {
+        var rounds = Lesson.shuffle(WORDS).slice(0, QUIZ_ROUNDS);
+        var step = 0, right = 0, log = [];
+        area.innerHTML = '';
+        area.appendChild(T.intro('Listen and choose.', 'Послухай англійське слово й обери, що воно означає.'));
+        var box = el('section', { 'class': 'lx-card quiz' });
+        var dots = el('div', { 'class': 'lx-progress' });
+        rounds.forEach(function () { dots.appendChild(el('i')); });
+        area.appendChild(box);
+        toTop();
+
+        function ask() {
+          var item = rounds[step];
+          var others = Lesson.shuffle(WORDS.filter(function (p) { return p.id !== item.id; })).slice(0, 3);
+          var options = Lesson.shuffle(others.concat([item]));
+          each(dots.children, function (d, i) { d.classList.toggle('is-now', i === step); });
+          var sound = Lesson.audio(T.audio(item.id), 'Послухай ще раз');
+          var tiles = el('div', { 'class': 'lx-tiles' });
+          var next = el('div', { 'class': 'hh-footer' });
+          options.forEach(function (opt) {
+            var tile = el('button', { type: 'button', 'class': 'lx-tile', text: opt.uk });
+            tile.addEventListener('click', function () {
+              var ok = opt.id === item.id;
+              if (ok) right++; else log.push(item.en + ' → ' + opt.uk);
+              tile.classList.add(ok ? 'is-right' : 'is-wrong');
+              each(tiles.children, function (t) { if (t.textContent === item.uk) t.classList.add('is-right'); t.disabled = true; });
+              dots.children[step].classList.add(ok ? 'is-right' : 'is-wrong');
+              var last = step === rounds.length - 1;
+              next.appendChild(nextButton(last ? 'Готово →' : 'Далі →', false, function () {
+                if (!last) { step++; ask(); return; }
+                done({ right: right, total: rounds.length, log: log.join('; ') });
+              }));
+            });
+            tiles.appendChild(tile);
+          });
+          box.innerHTML = '';
+          box.appendChild(el('h2', { text: 'What does it mean?' }));
+          box.appendChild(dots);
+          box.appendChild(sound);
+          box.appendChild(tiles);
+          box.appendChild(next);
+          autoPlay(sound);
+        }
+        ask();
+      }
+    }
+
+    /* ======================= 2. BIRTHDAYS ======================= */
+
+    function partBirthdays(area, done) {
+      var rounds = Lesson.shuffle(BIRTHDAYS);
+      var step = 0, right = 0, log = [];
+      area.appendChild(T.intro('Listen and choose the balloon.', 'Послухай, коли в дитини день народження, і обери кульку з цим місяцем.'));
+      var box = el('section', { 'class': 'lx-card kid' });
+      var dots = el('div', { 'class': 'lx-progress' });
+      rounds.forEach(function () { dots.appendChild(el('i')); });
+      area.appendChild(box);
+
+      function ask() {
+        var r = rounds[step], p = PEOPLE[r.k], m = monthOf(r.month);
+        each(dots.children, function (d, i) { d.classList.toggle('is-now', i === step); });
+        var sound = Lesson.audio(T.audio('b-' + r.k), 'Послухай ще раз');
+        var said = el('p', { 'class': 'said', 'aria-live': 'polite' });
+        var next = el('div', { 'class': 'hh-footer' });
+        var others = Lesson.shuffle(T.months.filter(function (x) { return x.id !== m.id; })).slice(0, 3);
+        var opts = Lesson.shuffle(others.concat([m]));
+        var grid = el('div', { 'class': 'balloons' });
+        opts.forEach(function (o) {
+          var b = el('button', { type: 'button', 'class': 'balloon s-' + o.season, text: o.en });
+          b.addEventListener('click', function () {
+            var ok = o.id === m.id;
+            if (ok) right++; else log.push(p.nm + ': ' + m.en + ' → ' + o.en);
+            b.classList.add(ok ? 'is-right' : 'is-wrong');
+            each(grid.children, function (x) { if (x.textContent === m.en) x.classList.add('is-right'); x.disabled = true; });
+            dots.children[step].classList.add(ok ? 'is-right' : 'is-wrong');
+            said.textContent = (ok ? '✓ ' : '') + 'It’s in ' + m.en + '.';
+            var last = step === rounds.length - 1;
+            next.appendChild(nextButton(last ? 'Готово →' : 'Далі →', false, function () {
+              if (!last) { step++; ask(); return; }
+              done({ right: right, total: rounds.length, log: log.join('; ') });
+            }));
+          });
+          grid.appendChild(b);
+        });
+        box.innerHTML = '';
+        box.appendChild(dots);
+        box.appendChild(el('img', { 'class': 'face', src: p.img, alt: '' }));
+        box.appendChild(el('h2', { text: 'When is ' + p.nm + '’s birthday?' }));
+        box.appendChild(sound);
+        box.appendChild(grid);
+        box.appendChild(said);
+        box.appendChild(next);
+        toTop();
+        autoPlay(sound);
+      }
+      ask();
+    }
+
+    /* ======================= 3. CLOCK ======================= */
+
+    function partClock(area, done) {
+      var hours = Lesson.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, CLOCK_ROUNDS);
+      var step = 0, right = 0, log = [];
+      area.appendChild(T.intro('Listen and choose the clock.', 'Послухай, котра година, і обери потрібний годинник.'));
+      var box = el('section', { 'class': 'lx-card quiz' });
+      var dots = el('div', { 'class': 'lx-progress' });
+      hours.forEach(function () { dots.appendChild(el('i')); });
+      area.appendChild(box);
+
+      function ask() {
+        var h = hours[step];
+        each(dots.children, function (d, i) { d.classList.toggle('is-now', i === step); });
+        var sound = Lesson.audio(T.audio('h' + h), 'Послухай ще раз');
+        var tip = el('p', { 'class': 'tip', 'aria-live': 'polite' });
+        var next = el('div', { 'class': 'hh-footer' });
+        var others = Lesson.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(function (x) { return x !== h; })).slice(0, 2);
+        var grid = el('div', { 'class': 'clocks' });
+        Lesson.shuffle(others.concat([h])).forEach(function (o) {
+          var b = el('button', { type: 'button', 'class': 'clk', 'data-h': String(o), 'aria-label': o + ' o’clock', html: clockSvg(o) });
+          b.addEventListener('click', function () {
+            var ok = o === h;
+            if (ok) right++; else log.push(h + ' o’clock → ' + o + ' o’clock');
+            b.classList.add(ok ? 'is-right' : 'is-wrong');
+            each(grid.children, function (x) { if (x.getAttribute('data-h') === String(h)) x.classList.add('is-right'); x.disabled = true; });
+            dots.children[step].classList.add(ok ? 'is-right' : 'is-wrong');
+            tip.textContent = (ok ? '✓ ' : '') + 'It’s ' + HOUR_WORDS[h] + ' o’clock.';
+            var last = step === hours.length - 1;
+            next.appendChild(nextButton(last ? 'Готово →' : 'Далі →', false, function () {
+              if (!last) { step++; ask(); return; }
+              done({ right: right, total: hours.length, log: log.join('; ') });
+            }));
+          });
+          grid.appendChild(b);
+        });
+        box.innerHTML = '';
+        box.appendChild(el('h2', { text: 'What time is it?' }));
+        box.appendChild(dots);
+        box.appendChild(sound);
+        box.appendChild(grid);
+        box.appendChild(tip);
+        box.appendChild(next);
+        toTop();
+        autoPlay(sound);
+      }
+      ask();
+    }
+
+    /* ======================= 4. IN / AT ======================= */
+
+    function partInAt(area, done) {
+      var rounds = Lesson.shuffle(INAT);
+      var step = 0, right = 0, log = [];
+      area.appendChild(T.intro('In or at?', 'Обери, яке слово пропущено в реченні.'));
+      area.appendChild(el('div', { 'class': 'legend' },
+        el('div', { 'class': 'in' }, el('b', { text: 'in 📦' }), 'місяці й пори року: in May, in winter'),
+        el('div', { 'class': 'at' }, el('b', {}, 'at ', el('span', { 'class': 'dotico' })), 'години: at 5 o’clock')));
+      var box = el('section', { 'class': 'lx-card sent' });
+      var dots = el('div', { 'class': 'lx-progress' });
+      rounds.forEach(function () { dots.appendChild(el('i')); });
+      area.appendChild(box);
+
+      function ask() {
+        var r = rounds[step];
+        each(dots.children, function (d, i) { d.classList.toggle('is-now', i === step); });
+        var gap = el('span', { 'class': 'gap', text: r.w });
+        var txt = el('p', { 'class': 'txt' }, r.a + ' ', gap, ' ' + r.b.replace(/ /g, '\u00a0'));
+        var tip = el('p', { 'class': 'tip', 'aria-live': 'polite' });
+        var next = el('div', { 'class': 'hh-footer' });
+        var btns = el('div', { 'class': 'ia-btns' });
+        var answered = false;
+        ['in', 'at'].forEach(function (w) {
+          var b = el('button', { type: 'button', 'class': 'ia ' + w }, w, el('small', { text: w === 'in' ? 'місяць, пора року' : 'година' }));
+          b.addEventListener('click', function () {
+            if (answered) return;
+            answered = true;
+            var ok = w === r.w;
+            if (ok) right++; else log.push(r.a + ' _ ' + r.b + ' → ' + w);
+            if (!ok) flashWrong(b);
+            gap.classList.add('f-' + r.w);
+            each(btns.children, function (x) { x.disabled = true; });
+            dots.children[step].classList.add(ok ? 'is-right' : 'is-wrong');
+            tip.textContent = ok ? 'Правильно! 🎉' : 'Тут треба «' + r.w + '»: ' + (r.w === 'in' ? 'це місяць або пора року.' : 'це година.');
+            T.say(r.id);
+            var last = step === rounds.length - 1;
+            next.appendChild(nextButton(last ? 'Готово →' : 'Далі →', false, function () {
+              if (!last) { step++; ask(); return; }
+              done({ right: right, total: rounds.length, log: log.join('; ') });
+            }));
+          });
+          btns.appendChild(b);
+        });
+        box.innerHTML = '';
+        box.appendChild(dots);
+        box.appendChild(txt);
+        box.appendChild(btns);
+        box.appendChild(tip);
+        box.appendChild(next);
+      }
+      ask();
+    }
+
+    /* ======================= 5. PARTY ======================= */
+
+    function partParty(area, done) {
+      var right = 0, total = QUESTIONS.length + CARD_GAPS.length, log = [];
+      var dots = el('div', { 'class': 'lx-progress' });
+      for (var i = 0; i < total; i++) dots.appendChild(el('i'));
+
+      // 5.1 діалог
+      area.appendChild(T.intro('Listen and read.', 'Послухай діалог. Натисни на репліку, щоб почути її ще раз.'));
+      var chat = el('div', { 'class': 'chat' });
+      var seq = null, current = null;
+      var bubbles = DIALOGUE.map(function (d) {
+        var p = PEOPLE[d.k];
+        var b = el('button', { type: 'button', 'class': 'bubble' }, el('span', { 'class': 'who', text: p.nm }), d.text);
+        b.addEventListener('click', function () { stopAll(); playLine(d, b); });
+        chat.appendChild(el('div', { 'class': 'line' + (d.right ? ' is-right' : '') },
+          el('img', { 'class': 'avatar', src: p.img, alt: '' }), b));
+        return b;
+      });
+      function playLine(d, b, after) {
+        bubbles.forEach(function (x) { x.classList.remove('is-playing'); });
+        b.classList.add('is-playing');
+        current = new Audio(T.audio(d.id));
+        current.onended = function () { b.classList.remove('is-playing'); if (after) after(); };
+        var pr = current.play(); if (pr && pr.catch) pr.catch(function () {});
+      }
+      function stopAll() { seq = null; if (current) current.pause(); bubbles.forEach(function (x) { x.classList.remove('is-playing'); }); }
+      function playAll() {
+        stopAll();
+        var token = seq = {};
+        (function play(i) {
+          if (seq !== token || i >= DIALOGUE.length) return;
+          playLine(DIALOGUE[i], bubbles[i], function () { setTimeout(function () { play(i + 1); }, 350); });
+        })(0);
+      }
+      area.appendChild(el('section', { 'class': 'lx-card' },
+        el('div', { 'class': 'play-all' }, nextButton('▶ Слухати весь діалог', false, playAll)),
+        el('img', { 'class': 'scene', src: 'img/scene-party.jpg', alt: '' }),
+        chat));
+      area.appendChild(el('div', { 'class': 'hh-footer' }, nextButton('До запитань →', true, function () { stopAll(); questions(); })));
+
+      // 5.2 запитання
+      function questions() {
+        var step = 0;
+        area.innerHTML = '';
+        area.appendChild(T.intro('Read and answer.', 'Послухай запитання й обери правильну відповідь.'));
+        var box = el('section', { 'class': 'lx-card q' });
+        area.appendChild(box);
+        toTop();
+
+        function ask() {
+          var q = QUESTIONS[step];
+          each(dots.children, function (d, k) { d.classList.toggle('is-now', k === step); });
+          var sound = Lesson.audio(T.audio(q.id), 'Послухай');
+          var tiles = el('div', { 'class': 'lx-tiles' });
+          var next = el('div', { 'class': 'hh-footer' });
+          Lesson.shuffle(q.options).forEach(function (opt) {
+            var tile = el('button', { type: 'button', 'class': 'lx-tile', text: opt });
+            tile.addEventListener('click', function () {
+              var ok = opt === q.answer;
+              if (ok) right++; else log.push(q.text + ' → ' + opt);
+              tile.classList.add(ok ? 'is-right' : 'is-wrong');
+              each(tiles.children, function (t) { if (t.textContent === q.answer) t.classList.add('is-right'); t.disabled = true; });
+              dots.children[step].classList.add(ok ? 'is-right' : 'is-wrong');
+              next.appendChild(nextButton('Далі →', false, function () {
+                step++;
+                if (step < QUESTIONS.length) ask(); else invitation();
+              }));
+            });
+            tiles.appendChild(tile);
+          });
+          box.innerHTML = '';
+          box.appendChild(dots);
+          box.appendChild(el('h2', { text: q.text }));
+          box.appendChild(sound);
+          box.appendChild(tiles);
+          box.appendChild(next);
+          autoPlay(sound);
+        }
+        ask();
+      }
+
+      // 5.3 листівка-запрошення
+      function invitation() {
+        var idx = 0, offset = QUESTIONS.length, missedHere = false;
+        area.innerHTML = '';
+        area.appendChild(T.intro('Help Rolly to write a card.', 'Подивись на малюнок і допиши запрошення Роллі: натискай потрібні слова.'));
+        var box = el('section', { 'class': 'lx-card q' });
+        area.appendChild(box);
+        toTop();
+
+        var slots = CARD_GAPS.map(function () { return el('span', { 'class': 'slot2', text: '…' }); });
+        var card = el('div', { 'class': 'card-inv' },
+          'Polly,', el('br'), 'Come to my birthday party!', el('br'),
+          'My birthday party is at ', slots[0], '.', el('br'),
+          'It is in the ', slots[1], '.', el('br'), 'Rolly');
+        var chips = el('div', { 'class': 'chips' });
+        var tip = el('p', { 'class': 'tip', 'aria-live': 'polite' });
+        var after = el('div', { 'class': 'hh-footer' });
+
+        box.appendChild(dots);
+        box.appendChild(el('div', { 'class': 'inv-pics' },
+          el('img', { 'class': 'rolly', src: PEOPLE.rolly.img, alt: '' }),
+          el('span', { html: clockSvg(6) }),
+          el('img', { src: 'img/cafe-hot-chocolate.jpg', alt: '' })));
+        box.appendChild(card);
+        box.appendChild(chips);
+        box.appendChild(tip);
+        box.appendChild(after);
+
+        function showGap() {
+          var g = CARD_GAPS[idx];
+          missedHere = false;
+          each(dots.children, function (d, k) { d.classList.toggle('is-now', k === offset + idx); });
+          slots.forEach(function (s, k) { s.classList.toggle('is-next', k === idx); });
+          chips.innerHTML = '';
+          Lesson.shuffle(g.options).forEach(function (o) {
+            var c = el('button', { type: 'button', 'class': 'chip', text: o });
+            c.addEventListener('click', function () {
+              if (o !== g.answer) {
+                if (!missedHere) log.push('листівка: ' + g.answer + ' → ' + o);
+                missedHere = true;
+                flashWrong(c);
+                tip.textContent = 'Подивись на малюнок ще раз 🙂';
+                return;
+              }
+              if (!missedHere) right++;
+              dots.children[offset + idx].classList.add(missedHere ? 'is-wrong' : 'is-right');
+              slots[idx].textContent = o;
+              slots[idx].classList.remove('is-next');
+              slots[idx].classList.add('is-filled');
+              tip.textContent = '';
+              idx++;
+              if (idx < CARD_GAPS.length) { showGap(); return; }
+              chips.innerHTML = '';
+              tip.textContent = 'Листівка готова! 🎉';
+              T.say('inv');
+              after.appendChild(nextButton('Завершити урок', true, function () {
+                done({ right: right, total: total, log: log.join('; ') });
+              }));
+            });
+            chips.appendChild(c);
+          });
+        }
+        showGap();
+      }
+    }
+  })();
+  </script>
+</body>
+</html>
